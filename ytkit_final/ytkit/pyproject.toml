@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "ytkit"
+version = "0.1.0"
+description = "A YouTube content creator toolkit — script analysis, SEO, chapters, duration & thumbnail planning."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = [
+    "youtube", "content-creator", "seo", "script-analysis",
+    "chapters", "video", "thumbnails", "keyword-extraction",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []  # Zero external dependencies — pure Python stdlib only
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/anilmamoria311-eng/ytkit"
+Documentation = "https://github.com/anilmamoria311-eng/ytkit#readme"
+"Bug Tracker" = "https://github.com/anilmamoria311-eng/ytkit/issues"
+
+[project.scripts]
+ytkit = "ytkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ytkit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
